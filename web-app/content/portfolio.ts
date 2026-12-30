@@ -3,7 +3,7 @@ export const site = "https://kuloud.github.io/";
 export const language = "zh-CN";
 export const review = {
   status: "pending",
-  note: "资料和精选作品尚待复核，可能已过时。项目列表不完整，当前维护状态请查阅对应仓库。",
+  note: "个人资料待复核。作品仅展示公开案例，企业项目已脱敏。",
 };
 
 export const profile = {
@@ -19,42 +19,47 @@ export const profile = {
 
 export const projects = [
   {
-    name: "AMap Flutter",
-    repo: "amap_map",
-    title: "高德地图 Flutter 插件",
-    tags: ["Flutter", "Dart", "iOS", "Android"],
-    art: "map",
+    id: "agricultural-collaboration",
+    name: "多主体农业服务协作平台",
+    title: "企业技术支持 · 脱敏架构案例",
+    tags: ["Go", "Gin", "PostgreSQL", "Taro", "React", "OpenAPI"],
     detail:
-      "在 Flutter 应用里嵌入高德原生地图。通过同一套 Dart 接口控制地图视角、添加标记和绘制路线，减少 Android 与 iOS 两端的重复开发。",
+      "种植户向门店下单后，可能分几次提货。平台让门店、品牌方和运营人员在各自权限内查看同一笔订单的履约进度，交易双方在线下结算。",
+    architecture: [
+      {
+        topic: "组织边界与权限",
+        text: "一名成员可能代表不同组织操作。服务端根据订单归属、成员关系和角色核验每次请求，成员退出或负责人交接后，旧页面也不能继续沿用原权限。",
+      },
+      {
+        topic: "订单与分次履约",
+        text: "将订购数量与实际交付记录分开。每次提货单独核销，发生差错时保留纠正记录，方便门店核对已交付数量和剩余数量。",
+      },
+      {
+        topic: "多端接口兼容",
+        text: "小程序与管理后台共用 Go 服务。通过 OpenAPI 生成 TypeScript 类型，在持续集成中检查接口变更，并针对旧版小程序做兼容性回归。",
+      },
+    ],
   },
   {
-    name: "DFN Vision",
-    repo: "DFN-next-client",
-    title: "图文语义相似度分析",
-    tags: ["Next.js", "Transformers.js", "Web Workers"],
-    art: "vision",
+    id: "jianbing",
+    name: "煎饼切克闹",
+    title: "微信小游戏 · 低多边形模拟经营",
+    tags: ["Cocos Creator", "TypeScript", "微信小游戏", "本地存档"],
     detail:
-      "输入一句描述和一张图片的链接，看看它们在语义上有多接近。DFN 模型在浏览器的 Web Worker 中运行，推理时页面仍能响应操作。",
+      "从一辆早餐推车开始，在 180 秒里听清街坊的口味，摊饼、加料、切饼、收钱。收摊后挑选经营能力、雇用帮手，把小摊慢慢开成早餐店。",
+    architecture: [
+      {
+        topic: "一局游戏与长期经营",
+        text: "单局记录顾客订单、食材和出餐进度，跨局保存店面等级、帮手和限时能力。收摊时统计帮手代劳的次数，让玩家看见每次升级的作用。",
+      },
+      {
+        topic: "中途退出后如何续摊",
+        text: "开摊时把采购清单、扣款和初始局面一起保存。再次进入时直接恢复最近一次成功保存的局面和余额，避免重复扣款。结算失败时也只重试保存同一份结果。",
+      },
+      {
+        topic: "存档写入与版本兼容",
+        text: "交付和收款后立即保存，连续制饼操作则合并写入。通过轮换快照防止迟到的写入覆盖结算结果。遇到无法识别的新版存档时暂停加载，保留玩家已有进度。",
+      },
+    ],
   },
-  {
-    name: "HiveLocation",
-    repo: "HiveLocation",
-    title: "Android 后台持续定位",
-    tags: ["Kotlin", "Android"],
-    art: "location",
-    detail:
-      "将高德、百度和 Google 的定位服务封装在一起，用示例应用展示 Android 如何在后台持续接收位置更新。",
-  },
-  {
-    name: "DApp Starter",
-    repo: "nextjs-appkit-ethers-shadcn-template",
-    title: "去中心化应用开发模板",
-    tags: ["Next.js", "shadcn/ui", "Ethers", "Jotai"],
-    art: "appkit",
-    detail:
-      "从钱包连接到多链登录，为 Next.js 项目准备好常用功能。使用 Reown AppKit 和 Ethers 接入钱包，以 Jotai 管理应用状态。",
-  },
-].map((project) => ({
-  ...project,
-  repository: profile.github + "/" + project.repo,
-}));
+];

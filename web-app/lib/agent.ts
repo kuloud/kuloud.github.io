@@ -4,15 +4,8 @@ const metadata = { version: "1.0", language, site, review };
 export const profileDocument = { ...metadata, profile };
 export const projectsDocument = {
   ...metadata,
-  projects: projects.map(({ name, repo, title, detail, tags, repository }) => ({
-    name,
-    repo,
-    title,
-    detail,
-    tags,
-    repository,
-    url: site + "#project-" + repo,
-  })),
+  version: "2.0",
+  projects: projects.map((p) => ({ ...p, url: site + "#project-" + p.id })),
 };
 
 export const indexText = `# ${profile.name} · 个人作品集
@@ -24,7 +17,7 @@ ${review.note}
 ## Read-only resources
 
 - [Profile](${site}profile.json): 个人介绍、公开联系方式与 GitHub
-- [Selected projects](${site}projects.json): 作品说明、技术标签和源码链接
+- [Selected projects](${site}projects.json): 作品说明、技术栈和架构决策
 - [Full Markdown](${site}llms-full.txt): 全部公开资料与精选作品
 - [OpenAPI](${site}openapi.json): JSON 接口定义
 
@@ -57,7 +50,8 @@ ${projectsDocument.projects
 ${p.detail}
 
 - 技术栈：${p.tags.join("、")}
-- [源码](${p.repository})`,
+
+${p.architecture.map((section) => `#### ${section.topic}\n\n${section.text}`).join("\n\n")}`,
   )
   .join("\n\n")}
 `;
@@ -78,11 +72,13 @@ export const structuredData = {
     email: profile.email,
   },
   hasPart: projectsDocument.projects.map((p) => ({
-    "@type": "SoftwareSourceCode",
+    "@type": "TechArticle",
     name: p.name,
     url: p.url,
     description: p.detail,
-    codeRepository: p.repository,
+    articleBody: p.architecture
+      .map((item) => item.topic + "\n" + item.text)
+      .join("\n\n"),
     keywords: p.tags,
     author: { "@id": site + "#about" },
   })),

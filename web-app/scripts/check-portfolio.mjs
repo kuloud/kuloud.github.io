@@ -61,16 +61,20 @@ for (const file of ["profile.json", "projects.json"]) {
     continue;
   }
   assert.equal(doc.projects.length, projects.length);
-  assert.equal(new Set(projects.map((p) => p.repo)).size, projects.length);
+  assert.equal(new Set(projects.map((p) => p.id)).size, projects.length);
   for (const [i, p] of doc.projects.entries()) {
     const source = projects[i];
-    assert.match(source.repo, /^[a-zA-Z0-9._-]+$/);
-    assert.equal(p.url, site + "#project-" + source.repo);
-    assert.ok(html.includes('id="project-' + source.repo + '"'));
-    assert.equal(p.repository, jsonld.hasPart[i].codeRepository);
-    assert.equal(p.repository, profile.github + "/" + source.repo);
-    for (const field of ["name", "title", "detail", "repository", "tags"]) {
-      assert.deepEqual(p[field], source[field]);
+    assert.match(source.id, /^[a-zA-Z0-9._-]+$/);
+    assert.equal(p.url, site + "#project-" + source.id);
+    assert.ok(html.includes('id="project-' + source.id + '"'));
+    assert.equal(p.url, jsonld.hasPart[i].url);
+    assert.deepEqual(p, { ...source, url: p.url });
+    assert.ok(p.architecture.length);
+    for (const { topic, text } of p.architecture) {
+      assert.ok(full.includes(topic) && full.includes(text));
+      assert.ok(jsonld.hasPart[i].articleBody.includes(text));
+    }
+    for (const field of ["name", "title", "detail", "tags"]) {
       for (const value of [p[field]].flat())
         assert.ok(full.includes(value), value);
     }

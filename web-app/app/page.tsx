@@ -8,10 +8,8 @@ import {
   Mail,
   X,
   MapPin,
-  Layers,
-  Image as Picture,
-  Navigation,
-  Box,
+  Network,
+  Gamepad2,
 } from "lucide-react";
 import { motion, MotionConfig } from "motion/react";
 import { Button } from "@/components/ui/button";
@@ -20,13 +18,6 @@ import { Sculpture } from "@/components/sculpture";
 import { profile, projects } from "@/content/portfolio";
 
 const { github, email: mail } = profile;
-const icons: Record<string, typeof Layers> = {
-  map: Layers,
-  vision: Picture,
-  location: Navigation,
-  appkit: Box,
-};
-
 function GitHub() {
   return (
     <svg
@@ -40,12 +31,13 @@ function GitHub() {
   );
 }
 function Project({ p }: { p: (typeof projects)[number] }) {
-  const Icon = icons[p.art] ?? Layers;
+  const game = p.id === "jianbing";
+  const Icon = game ? Gamepad2 : Network;
   return (
     <Dialog.Root>
       <Dialog.Trigger asChild>
         <button className="card group text-left">
-          <div className={"cover " + p.art} aria-hidden>
+          <div className={game ? "cover game" : "cover"} aria-hidden>
             <div className="layers">
               <i />
               <i />
@@ -57,21 +49,23 @@ function Project({ p }: { p: (typeof projects)[number] }) {
             <h3>{p.name}</h3>
             <ArrowUpRight className="transition group-hover:rotate-45" />
           </div>
-          <p className="mt-1 text-[15px] text-zinc-400">{p.title}</p>
+          <p className="mt-1 text-sm text-violet-300">{p.title}</p>
+          <p className="mt-3 leading-7 text-zinc-400">{p.detail}</p>
+          <span className="mt-4 inline-block text-sm">查看架构设计 →</span>
         </button>
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-10 bg-black/70 backdrop-blur-md" />
-        <Dialog.Content className="modal fixed z-20 top-1/2 left-1/2 max-h-[90dvh] w-[90%] max-w-lg -translate-1/2 overflow-auto rounded-3xl border border-white/15 bg-[#111118] p-8">
+        <Dialog.Content className="modal fixed z-20 top-1/2 left-1/2 max-h-[90dvh] w-[90%] max-w-2xl -translate-1/2 overflow-auto rounded-3xl border border-white/15 bg-[#111118] p-6 sm:p-9">
           <Dialog.Close aria-label="关闭" className="absolute right-6 top-6">
             <X />
           </Dialog.Close>
           <Icon className="mb-6 size-9 text-violet-300" />
-          <Dialog.Title className="text-3xl font-semibold">
+          <Dialog.Title className="text-2xl sm:text-3xl font-semibold">
             {p.name}
           </Dialog.Title>
           <p className="mt-2">{p.title}</p>
-          <Dialog.Description className="my-6 leading-7 text-zinc-400">
+          <Dialog.Description className="my-6 leading-7 text-zinc-300">
             {p.detail}
           </Dialog.Description>
           <div className="mb-8 flex flex-wrap gap-2">
@@ -84,11 +78,24 @@ function Project({ p }: { p: (typeof projects)[number] }) {
               </span>
             ))}
           </div>
-          <Button asChild>
-            <a href={p.repository} target="_blank" rel="noreferrer">
-              查看源代码 <ArrowUpRight />
-            </a>
-          </Button>
+          <dl className="space-y-5 border-t border-white/10 pt-6">
+            {p.architecture.map(({ topic, text }, i) => (
+              <div key={topic}>
+                <dt className="font-semibold">
+                  <span
+                    aria-hidden
+                    className="mr-3 font-mono text-sm text-violet-300"
+                  >
+                    0{i + 1}
+                  </span>
+                  {topic}
+                </dt>
+                <dd className="mt-2 text-[15px] leading-7 text-zinc-300">
+                  {text}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>
@@ -167,21 +174,12 @@ export default function Home() {
               <h2>
                 精选作品 <small>Selected Work</small>
               </h2>
-              <a
-                href={github + "?tab=repositories"}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 text-sm text-zinc-400 hover:text-white"
-              >
-                全部项目
-                <ArrowUpRight size={17} />
-              </a>
             </div>
             <div className="grid gap-x-7 gap-y-12 md:grid-cols-2">
               {projects.map((p) => (
                 <motion.div
-                  key={p.repo}
-                  id={"project-" + p.repo}
+                  key={p.id}
+                  id={"project-" + p.id}
                   initial={{ y: 24 }}
                   whileInView={{ y: 0 }}
                   viewport={{ once: true }}

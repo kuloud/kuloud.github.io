@@ -252,17 +252,9 @@ h3 {
   transform: rotateX(58deg) rotateZ(45deg);
   mask-image: radial-gradient(closest-side, black, transparent);
 }
-.vision {
-  --color: #b16afa;
-  --dark: #26123e;
-}
-.location {
-  --color: #31c4b8;
-  --dark: #082829;
-}
-.appkit {
-  --color: #fc976d;
-  --dark: #371922;
+.game {
+  --color: #fd985f;
+  --dark: #341526;
 }
 .layers {
   position: relative;
@@ -301,22 +293,25 @@ h3 {
   left: 23%;
   filter: drop-shadow(0 6px 8px var(--dark));
 }
-.vision .layers {
-  transform: rotate(-15deg);
+.game .layers {
+  transform: rotate(-10deg);
 }
-.vision .layers i {
-  transform: translate(24%, 14%) rotateY(30deg);
-  border-radius: 13%;
+.game .layers i {
+  transform: translateY(17%) rotateY(25deg);
+  border-radius: 26%;
 }
-.vision .layers i:nth-child(2) {
-  transform: rotateY(30deg);
+.game .layers i:nth-child(2) {
+  transform: translateY(5%) rotateY(25deg);
 }
-.vision .layers i:nth-child(3) {
-  transform: translate(-24%, -14%) rotateY(30deg);
+.game .layers i:nth-child(3) {
+  transform: translateY(-7%) rotateY(25deg);
+  background: linear-gradient(145deg, #ffe6a5, #fa702f);
 }
-.vision svg {
+.game .layers svg {
   top: 9%;
-  left: 0;
+  left: 17%;
+  width: 66%;
+  height: 66%;
 }
 .card:hover .layers {
   transform: translateY(-5%) scale(1.09);
@@ -461,41 +456,4 @@ h3 {
 }
 .intro p {
   text-wrap: balance;
-}
-.location .layers i {
-  border-radius: 100%;
-  inset: -38%;
-  transform: rotateX(53deg);
-  background: #29efdd12;
-  box-shadow:
-    0 0 24px #68ffe850,
-    inset 0 0 30px #51ffd77a;
-  border-color: #94fffbd9;
-}
-.location .layers i:nth-child(2) {
-  inset: -12%;
-}
-.location .layers i:nth-child(3) {
-  inset: 12%;
-  background: linear-gradient(125deg, #b0fff8, #17a798);
-}
-.location svg {
-  top: 12%;
-  fill: #e2ffff;
-}
-.appkit .layers i {
-  transform: rotate(45deg);
-  border-radius: 24%;
-  background: #ff93552b;
-}
-.appkit .layers i:nth-child(2) {
-  transform: rotate(30deg);
-}
-.appkit .layers i:nth-child(3) {
-  transform: rotate(15deg);
-  background: linear-gradient(135deg, #ffc692, #d25a36);
-}
-.appkit svg {
-  top: 23%;
-  transform: rotate(15deg);
 }

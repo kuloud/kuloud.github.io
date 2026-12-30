@@ -30,7 +30,7 @@ export const openapi = {
   openapi: "3.1.0",
   info: {
     title: profile.name + " Portfolio",
-    version: "1.0.0",
+    version: "2.0.0",
     description: review.note,
   },
   servers: [{ url: site }],
@@ -54,18 +54,21 @@ export const openapi = {
     ),
     "/projects.json": get(
       "listProjects",
-      "列出精选作品和源码链接",
+      "列出精选作品与技术架构",
       object({
         ...common,
         projects: {
           type: "array",
           items: object({
             name: string,
-            repo: string,
+            id: string,
             title: string,
             detail: string,
             tags: strings,
-            repository: uri,
+            architecture: {
+              type: "array",
+              items: object({ topic: string, text: string }),
+            },
             url: uri,
           }),
         },
