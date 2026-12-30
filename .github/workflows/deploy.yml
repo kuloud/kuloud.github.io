@@ -40,7 +40,7 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
-          cache-dependency-path: web-app/package.json
+          cache-dependency-path: web-app/pnpm-lock.yaml
       - name: Setup Pages
         uses: actions/configure-pages@v4
       - name: Install dependencies
