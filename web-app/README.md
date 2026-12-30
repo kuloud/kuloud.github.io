@@ -11,6 +11,30 @@ pnpm lint
 pnpm build
 ```
 
-- 在 `app/page.tsx` 的 `projects` 数组维护作品。repo 填写 kuloud 账号下的仓库名，art 对应 `app/globals.css` 中的封面样式。
+## 维护内容
+
+只编辑 [content/portfolio.ts](content/portfolio.ts) 中的公开信息。首页、JSON-LD、Markdown 和 JSON 均引用这份数据。请勿在这里保存内部备注或密钥。
+
+- `profile` 提供公开个人资料和联系方式。
+- `projects` 按首页顺序排列。repo 使用个人 GitHub 账号下的仓库名，必须唯一。art 选择 map、vision、location 或 appkit 封面，不对外输出到 JSON。
+- `review` 标明资料是否已经复核。确认个人资料及作品信息后再更新 status 和 note。部署时间不能代表内容复核时间。
+
+## AI Agent 入口
+
+| 路径           | 用途                               |
+| -------------- | ---------------------------------- |
+| /llms.txt      | 资源索引，包含完整 URL             |
+| /llms-full.txt | 公开资料和精选项目的 Markdown 全文 |
+| /profile.json  | 公开资料、联系方式和复核状态       |
+| /projects.json | 项目列表、标签、仓库地址和页面锚点 |
+| /openapi.json  | 两个 JSON 接口的 OpenAPI 3.1 定义  |
+
+所有入口均为静态文件，支持匿名 GET。调用方可在本地按 tags 筛选项目。没有服务端搜索、写入或自动联系功能。
+
+```sh
+curl -fsSL https://kuloud.github.io/projects.json | jq '.projects[] | select(.tags | index("Flutter"))'
+```
+
+推送到 main 后，GitHub Actions 运行 lint 和构建。构建会执行 `scripts/check-portfolio.mjs` 校验导出文件，通过后才部署 out 目录。如调整 JSON 字段，同步维护 `lib/openapi.ts` 和校验脚本。
+
 - 在 `components/sculpture.tsx` 调整 WebGL 2 粒子。系统开启减少动态效果时使用静态帧，不支持 WebGL 2 时显示 CSS 图形。
-- 推送到 main 后，GitHub Actions 将 out 目录部署到 https://kuloud.github.io/。

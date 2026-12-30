@@ -1,12 +1,26 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/inter/index.css";
 import "@fontsource-variable/space-grotesk/index.css";
+import { language, profile, site } from "@/content/portfolio";
+import { structuredData } from "@/lib/agent";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Kuloud · 个人作品集",
-  description:
-    "杭州开发者 Kuloud 的开源作品集，涵盖 Flutter 地图、Android 定位、Web 应用与端侧 AI。",
+  title: profile.name + " · 个人作品集",
+  description: profile.summary,
+  alternates: {
+    canonical: site,
+    types: {
+      "text/plain": [
+        { url: site + "llms.txt", title: "AI Agent index" },
+        { url: site + "llms-full.txt", title: "Portfolio Markdown" },
+      ],
+      "application/json": [
+        { url: site + "profile.json", title: "Profile" },
+        { url: site + "projects.json", title: "Selected projects" },
+      ],
+    },
+  },
 };
 
 export default function RootLayout({
@@ -15,8 +29,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="zh-CN">
-      <body className="antialiased">{children}</body>
+    <html lang={language}>
+      <head>
+        <link
+          rel="service-desc"
+          href={site + "openapi.json"}
+          type="application/json"
+        />
+      </head>
+      <body className="antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          }}
+        />
+        {children}
+      </body>
     </html>
   );
 }

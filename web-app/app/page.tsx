@@ -17,50 +17,16 @@ import { motion, MotionConfig } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { Sculpture } from "@/components/sculpture";
 
-const github = "https://github.com/kuloud";
-const mail = "xkuloud@gmail.com";
-const projects = [
-  {
-    name: "AMap Flutter",
-    repo: "amap_map",
-    title: "高德地图 Flutter 插件",
-    tags: ["Flutter", "Dart", "iOS", "Android"],
-    icon: Layers,
-    art: "map",
-    detail:
-      "在 Flutter 应用里嵌入高德原生地图。通过同一套 Dart 接口控制地图视角、添加标记和绘制路线，减少 Android 与 iOS 两端的重复开发。",
-  },
-  {
-    name: "DFN Vision",
-    repo: "DFN-next-client",
-    title: "图文语义相似度分析",
-    tags: ["Next.js", "Transformers.js", "Web Workers"],
-    icon: Picture,
-    art: "vision",
-    detail:
-      "输入一句描述和一张图片的链接，看看它们在语义上有多接近。DFN 模型在浏览器的 Web Worker 中运行，推理时页面仍能响应操作。",
-  },
-  {
-    name: "HiveLocation",
-    repo: "HiveLocation",
-    title: "Android 后台持续定位",
-    tags: ["Kotlin", "Android"],
-    icon: Navigation,
-    art: "location",
-    detail:
-      "将高德、百度和 Google 的定位服务封装在一起，用示例应用展示 Android 如何在后台持续接收位置更新。",
-  },
-  {
-    name: "DApp Starter",
-    repo: "nextjs-appkit-ethers-shadcn-template",
-    title: "去中心化应用开发模板",
-    tags: ["Next.js", "shadcn/ui", "Ethers", "Jotai"],
-    icon: Box,
-    art: "appkit",
-    detail:
-      "从钱包连接到多链登录，为 Next.js 项目准备好常用功能。使用 Reown AppKit 和 Ethers 接入钱包，以 Jotai 管理应用状态。",
-  },
-];
+import { profile, projects } from "@/content/portfolio";
+
+const { github, email: mail } = profile;
+const icons: Record<string, typeof Layers> = {
+  map: Layers,
+  vision: Picture,
+  location: Navigation,
+  appkit: Box,
+};
+
 function GitHub() {
   return (
     <svg
@@ -74,6 +40,7 @@ function GitHub() {
   );
 }
 function Project({ p }: { p: (typeof projects)[number] }) {
+  const Icon = icons[p.art] ?? Layers;
   return (
     <Dialog.Root>
       <Dialog.Trigger asChild>
@@ -83,7 +50,7 @@ function Project({ p }: { p: (typeof projects)[number] }) {
               <i />
               <i />
               <i />
-              <p.icon strokeWidth={1.5} />
+              <Icon strokeWidth={1.5} />
             </div>
           </div>
           <div className="flex items-center justify-between pt-5">
@@ -99,7 +66,7 @@ function Project({ p }: { p: (typeof projects)[number] }) {
           <Dialog.Close aria-label="关闭" className="absolute right-6 top-6">
             <X />
           </Dialog.Close>
-          <p.icon className="mb-6 size-9 text-violet-300" />
+          <Icon className="mb-6 size-9 text-violet-300" />
           <Dialog.Title className="text-3xl font-semibold">
             {p.name}
           </Dialog.Title>
@@ -118,7 +85,7 @@ function Project({ p }: { p: (typeof projects)[number] }) {
             ))}
           </div>
           <Button asChild>
-            <a href={github + "/" + p.repo} target="_blank" rel="noreferrer">
+            <a href={p.repository} target="_blank" rel="noreferrer">
               查看源代码 <ArrowUpRight />
             </a>
           </Button>
@@ -140,7 +107,7 @@ export default function Home() {
                 d="M3 4h7v28H3zm9 13L24 4h9L20 18l13 14h-9L12 19z"
               />
             </svg>
-            Kuloud
+            {profile.name}
           </a>
           <nav className="flex items-center">
             <a href="#work">作品</a>
@@ -165,16 +132,21 @@ export default function Home() {
             <Sculpture />
             <div className="intro">
               <div className="eyebrow flex items-center gap-3">
-                <span className="dot" /> HANGZHOU, CHINA
+                <span className="dot" /> {profile.locationEn.toUpperCase()}
               </div>
               <h1>
-                Hi, I’m <span>Kuloud</span>
+                Hi, I’m <span>{profile.name}</span>
                 <b>.</b>
               </h1>
               <h2>
-                全栈开发者 <em>/</em> 开源创作者
+                {profile.roles.map((role, i) => (
+                  <span key={role}>
+                    {i > 0 && <em> / </em>}
+                    {role}
+                  </span>
+                ))}
               </h2>
-              <p>专注于移动端与 Web 开发，探索 AI 与交互设计的可能。</p>
+              <p>{profile.summary}</p>
               <div className="flex gap-4">
                 <Button asChild className="cta rounded-full">
                   <a href="#work">
@@ -209,6 +181,7 @@ export default function Home() {
               {projects.map((p) => (
                 <motion.div
                   key={p.repo}
+                  id={"project-" + p.repo}
                   initial={{ y: 24 }}
                   whileInView={{ y: 0 }}
                   viewport={{ once: true }}
@@ -228,13 +201,11 @@ export default function Home() {
             </h2>
             <div>
               <p className="mb-6 text-lg leading-9 text-zinc-300">
-                我是 Kuloud，一名生活在杭州的开发者。我用 Kotlin 和 Flutter
-                开发移动应用，也用 React 构建 Web
-                产品。遇到反复要解决的问题，我喜欢把它做成开源工具。
+                {profile.bio}
               </p>
               <p className="flex items-center gap-2 text-sm text-zinc-400">
                 <MapPin size={16} />
-                杭州，中国
+                {profile.location}
               </p>
             </div>
           </section>
@@ -247,8 +218,11 @@ export default function Home() {
             </a>
           </section>
         </main>
-        <footer className="flex justify-between border-t border-white/10 py-8 text-sm text-zinc-400">
-          © {new Date().getFullYear()} Kuloud
+        <footer className="flex flex-wrap gap-3 justify-between border-t border-white/10 py-8 text-sm text-zinc-400">
+          © {new Date().getFullYear()} {profile.name}
+          <a href="/llms.txt" lang="en">
+            For AI Agents
+          </a>
           <a className="flex items-center gap-2" href="#top">
             回到顶部 <ArrowUp size={15} />
           </a>
