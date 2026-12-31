@@ -19,6 +19,30 @@ const jsonld = JSON.parse(
   html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1],
 );
 assert.equal(jsonld.mainEntity.name, profile.name);
+assert.deepEqual(jsonld.mainEntity.jobTitle, profile.roles);
+assert.deepEqual(jsonld.mainEntity.knowsAbout, profile.focus);
+assert.equal(jsonld.mainEntity.description, profile.bio);
+for (const value of [
+  ...profile.rolesEn,
+  ...profile.focus,
+  ...profile.interests,
+])
+  assert.ok(full.includes(value), value);
+for (const value of [
+  ...profile.roles,
+  profile.summary,
+  ...profile.bio.split("\n\n"),
+  profile.philosophy,
+  profile.tagline,
+  ...profile.expertise.flatMap((area) => [
+    area.name,
+    area.nameEn,
+    area.description,
+    ...area.tags,
+  ]),
+]) {
+  assert.ok(html.includes(value) && full.includes(value), value);
+}
 assert.equal(jsonld.hasPart.length, projects.length);
 assert.equal(schema.servers[0].url, site);
 assert.ok(index.includes(review.note));

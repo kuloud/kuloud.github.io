@@ -6,7 +6,7 @@ import { structuredData } from "@/lib/agent";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: profile.name + " · 个人作品集",
+  title: profile.name + " · " + profile.roles.join(" / "),
   description: profile.summary,
   alternates: {
     canonical: site,

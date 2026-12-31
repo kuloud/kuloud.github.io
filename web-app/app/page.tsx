@@ -8,6 +8,10 @@ import {
   Mail,
   X,
   MapPin,
+  Layers,
+  Workflow,
+  PanelsTopLeft,
+  Orbit,
   Network,
   Gamepad2,
 } from "lucide-react";
@@ -102,6 +106,13 @@ function Project({ p }: { p: (typeof projects)[number] }) {
   );
 }
 
+const expertiseIcons: Record<string, typeof Network> = {
+  "System Architecture": Layers,
+  "AI Agents": Workflow,
+  "Product Engineering": PanelsTopLeft,
+  "Creative Technology": Orbit,
+};
+
 export default function Home() {
   return (
     <MotionConfig reducedMotion="user">
@@ -119,6 +130,9 @@ export default function Home() {
           <nav className="flex items-center">
             <a href="#work">作品</a>
             <a href="#about">关于我</a>
+            <a href="#expertise" className="hidden md:inline">
+              技术方向
+            </a>
             <a href="#contact">联系</a>
           </nav>
           <Button asChild variant="outline" className="github rounded-full">
@@ -192,20 +206,82 @@ export default function Home() {
           </section>
           <section
             id="about"
-            className="section-title grid gap-8 md:grid-cols-2"
+            className="section-title grid gap-8 md:grid-cols-[1fr_2fr]"
           >
             <h2>
               关于我 <small>About</small>
             </h2>
             <div>
-              <p className="mb-6 text-lg leading-9 text-zinc-300">
-                {profile.bio}
-              </p>
+              <div className="mb-6 max-w-[42em] space-y-4 text-base leading-8 text-zinc-300 lg:text-lg lg:leading-9">
+                {profile.bio.split("\n\n").map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
               <p className="flex items-center gap-2 text-sm text-zinc-400">
                 <MapPin size={16} />
                 {profile.location}
               </p>
             </div>
+          </section>
+          <section id="expertise" aria-labelledby="expertise-title">
+            <div className="section-title">
+              <h2 id="expertise-title">
+                技术方向 <small>Expertise</small>
+              </h2>
+            </div>
+            <div className="grid gap-5 md:grid-cols-2">
+              {profile.expertise.map((area) => {
+                const Icon = expertiseIcons[area.nameEn] ?? Network;
+                return (
+                  <motion.article
+                    key={area.nameEn}
+                    initial={{ y: 18 }}
+                    whileInView={{ y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5 }}
+                    className="specialty flex flex-col gap-5 rounded-3xl border border-white/10 p-6 sm:p-8"
+                  >
+                    <div className="flex items-center gap-4">
+                      <Icon
+                        className="size-8 text-violet-300"
+                        strokeWidth={1.5}
+                        aria-hidden
+                      />
+                      <div>
+                        <h3>{area.name}</h3>
+                        <span lang="en" className="text-sm text-zinc-400">
+                          {area.nameEn}
+                        </span>
+                      </div>
+                    </div>
+                    <p className="mb-auto leading-7 text-zinc-300">
+                      {area.description}
+                    </p>
+                    <ul className="flex flex-wrap gap-2">
+                      {area.tags.map((tag) => (
+                        <li
+                          key={tag}
+                          className="rounded-full bg-white/6 px-3 py-1 text-[13px] text-zinc-300"
+                        >
+                          {tag}
+                        </li>
+                      ))}
+                    </ul>
+                  </motion.article>
+                );
+              })}
+            </div>
+          </section>
+          <section aria-label="个人理念" className="mt-20 text-center">
+            <p className="text-xl leading-relaxed font-medium text-violet-200 text-balance sm:text-3xl">
+              {profile.philosophy}
+            </p>
+            <p
+              lang="en"
+              className="mt-4 text-sm text-balance text-zinc-400 sm:text-base"
+            >
+              {profile.tagline}
+            </p>
           </section>
           <section id="contact" className="section-title">
             <h2>

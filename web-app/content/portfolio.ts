@@ -2,17 +2,74 @@
 export const site = "https://kuloud.github.io/";
 export const language = "zh-CN";
 export const review = {
-  status: "pending",
-  note: "个人资料待复核。作品仅展示公开案例，企业项目已脱敏。",
+  status: "confirmed",
+  note: "作品仅展示公开案例，企业项目已脱敏。",
 };
 
 export const profile = {
   name: "Kuloud",
-  roles: ["全栈开发者", "开源创作者"],
+  roles: ["技术架构师", "AI Agent 开发者"],
+  rolesEn: [
+    "Software Architect",
+    "AI Agent Developer",
+    "Independent Product Developer",
+  ],
+  focus: [
+    "Software Architecture",
+    "AI Agents",
+    "Context Engineering",
+    "Workflow Automation",
+    "Product Engineering",
+  ],
+  interests: [
+    "AI-native Applications",
+    "Human-Agent Collaboration",
+    "Creative Technology",
+    "Game Development",
+  ],
   location: "杭州，中国",
   locationEn: "Hangzhou, China",
-  summary: "专注于移动端与 Web 开发，探索 AI 与交互设计的可能。",
-  bio: "我是 Kuloud，一名生活在杭州的开发者。我用 Kotlin 和 Flutter 开发移动应用，也用 React 构建 Web 产品。遇到反复要解决的问题，我喜欢把它做成开源工具。",
+  summary:
+    "专注于复杂系统架构与智能体应用，探索 AI 时代软件的构建方式与人机协作的可能。",
+  bio: [
+    "我是 Kuloud，一名生活在杭州的技术架构师。",
+    "从移动应用、跨平台框架到企业级业务系统，我长期关注软件架构、工程效率与产品体验。喜欢从复杂的业务问题中提炼清晰的领域模型，构建可演进、可维护的系统。",
+    "当下，我的工作重心正在向 AI Agent 转移。围绕上下文管理、工具调用、智能体协作与自动化工作流，探索如何让 AI 更深入地参与软件研发、产品运营与内容创作。",
+    "我也在持续实践独立产品开发，从企业服务到游戏设计，从开发者工具到 AI 原生应用，将技术探索转化为真实可用的产品。",
+    "相信好的架构能够驾驭复杂性，而好的工具能够拓展人的创造力。",
+  ].join("\n\n"),
+  expertise: [
+    {
+      name: "系统架构",
+      nameEn: "System Architecture",
+      description:
+        "领域建模、多端协同、数据一致性与工程化交付，关注复杂业务系统的长期演进。",
+      tags: ["Go", "TypeScript", "PostgreSQL", "OpenAPI", "Docker"],
+    },
+    {
+      name: "智能体与自动化",
+      nameEn: "AI Agents",
+      description:
+        "探索智能体的上下文工程、工具集成、技能体系与多智能体协作，构建可复用的智能工作流。",
+      tags: ["LLM", "Agent Skills", "MCP", "Context Engineering", "Automation"],
+    },
+    {
+      name: "产品工程",
+      nameEn: "Product Engineering",
+      description:
+        "从产品设计到全栈实现，覆盖 Web、移动端、小程序与跨平台应用。",
+      tags: ["React", "Next.js", "Flutter", "Kotlin", "Taro"],
+    },
+    {
+      name: "创意技术",
+      nameEn: "Creative Technology",
+      description:
+        "探索游戏交互、实时渲染、创意编程与生成式 AI 在内容创作中的应用。",
+      tags: ["Cocos Creator", "WebGL", "Generative AI", "Motion"],
+    },
+  ],
+  philosophy: "岁月予我的厚待，是眼前广袤的世界。",
+  tagline: "Building systems. Exploring intelligence. Creating possibilities.",
   github: "https://github.com/kuloud",
   email: "xkuloud@gmail.com",
 };

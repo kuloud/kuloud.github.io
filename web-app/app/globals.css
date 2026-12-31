@@ -148,7 +148,22 @@ em {
   color: #696775;
   margin-inline: 0.25em;
 }
+.specialty {
+  background:
+    radial-gradient(ellipse at top left, #8e67ff10, transparent 65%), #0e0e14;
+  transition: border-color 0.3s;
+}
+.specialty:hover {
+  border-color: #bca2ff75;
+}
+.specialty svg {
+  transition: transform 0.35s ease;
+}
+.specialty:hover svg {
+  transform: translateY(-3px) rotate(-8deg);
+}
 .intro p {
+  max-width: min(30em, 44vw);
   font-size: clamp(15px, 1.18vw, 17px);
   line-height: 1.85;
   color: #a6a5b1;
@@ -394,6 +409,10 @@ h3 {
     flex-direction: column;
     align-items: start;
     padding-top: 48px;
+  }
+  .intro h2 {
+    font-size: clamp(15px, 4.7vw, 21px);
+    letter-spacing: 0;
   }
   .intro {
     padding: 0;

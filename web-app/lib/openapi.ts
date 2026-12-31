@@ -30,7 +30,7 @@ export const openapi = {
   openapi: "3.1.0",
   info: {
     title: profile.name + " Portfolio",
-    version: "2.0.0",
+    version: "2.1.0",
     description: review.note,
   },
   servers: [{ url: site }],
@@ -43,6 +43,20 @@ export const openapi = {
         profile: object({
           name: string,
           roles: strings,
+          rolesEn: strings,
+          focus: strings,
+          interests: strings,
+          expertise: {
+            type: "array",
+            items: object({
+              name: string,
+              nameEn: string,
+              description: string,
+              tags: strings,
+            }),
+          },
+          philosophy: string,
+          tagline: string,
           location: string,
           locationEn: string,
           summary: string,
