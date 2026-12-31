@@ -37,7 +37,7 @@ export const openapi = {
   paths: {
     "/profile.json": get(
       "getProfile",
-      "读取公开个人资料",
+      "Read the public profile and areas of expertise",
       object({
         ...common,
         profile: object({
@@ -68,7 +68,7 @@ export const openapi = {
     ),
     "/projects.json": get(
       "listProjects",
-      "列出精选作品与技术架构",
+      "List selected projects and architecture decisions",
       object({
         ...common,
         projects: {

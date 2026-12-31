@@ -55,13 +55,15 @@ function Project({ p }: { p: (typeof projects)[number] }) {
           </div>
           <p className="mt-1 text-sm text-violet-300">{p.title}</p>
           <p className="mt-3 leading-7 text-zinc-400">{p.detail}</p>
-          <span className="mt-4 inline-block text-sm">查看架构设计 →</span>
+          <span className="mt-4 inline-block text-sm">
+            Explore architecture →
+          </span>
         </button>
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-10 bg-black/70 backdrop-blur-md" />
         <Dialog.Content className="modal fixed z-20 top-1/2 left-1/2 max-h-[90dvh] w-[90%] max-w-2xl -translate-1/2 overflow-auto rounded-3xl border border-white/15 bg-[#111118] p-6 sm:p-9">
-          <Dialog.Close aria-label="关闭" className="absolute right-6 top-6">
+          <Dialog.Close aria-label="Close" className="absolute right-6 top-6">
             <X />
           </Dialog.Close>
           <Icon className="mb-6 size-9 text-violet-300" />
@@ -128,12 +130,12 @@ export default function Home() {
             {profile.name}
           </a>
           <nav className="flex items-center">
-            <a href="#work">作品</a>
-            <a href="#about">关于我</a>
+            <a href="#work">Work</a>
+            <a href="#about">About</a>
             <a href="#expertise" className="hidden md:inline">
-              技术方向
+              Expertise
             </a>
-            <a href="#contact">联系</a>
+            <a href="#contact">Contact</a>
           </nav>
           <Button asChild variant="outline" className="github rounded-full">
             <a
@@ -153,7 +155,7 @@ export default function Home() {
             <Sculpture />
             <div className="intro">
               <div className="eyebrow flex items-center gap-3">
-                <span className="dot" /> {profile.locationEn.toUpperCase()}
+                <span className="dot" /> {profile.location.toUpperCase()}
               </div>
               <h1>
                 Hi, I’m <span>{profile.name}</span>
@@ -171,13 +173,13 @@ export default function Home() {
               <div className="flex gap-4">
                 <Button asChild className="cta rounded-full">
                   <a href="#work">
-                    查看作品 <ArrowDown />
+                    View work <ArrowDown />
                   </a>
                 </Button>
                 <Button asChild variant="outline" className="cta rounded-full">
                   <a href={"mailto:" + mail}>
                     <Mail />
-                    联系我
+                    Contact
                   </a>
                 </Button>
               </div>
@@ -185,9 +187,7 @@ export default function Home() {
           </section>
           <section id="work">
             <div className="section-title flex items-center justify-between">
-              <h2>
-                精选作品 <small>Selected Work</small>
-              </h2>
+              <h2>Selected Work</h2>
             </div>
             <div className="grid gap-x-7 gap-y-12 md:grid-cols-2">
               {projects.map((p) => (
@@ -208,9 +208,7 @@ export default function Home() {
             id="about"
             className="section-title grid gap-8 md:grid-cols-[1fr_2fr]"
           >
-            <h2>
-              关于我 <small>About</small>
-            </h2>
+            <h2>About</h2>
             <div>
               <div className="mb-6 max-w-[42em] space-y-4 text-base leading-8 text-zinc-300 lg:text-lg lg:leading-9">
                 {profile.bio.split("\n\n").map((paragraph) => (
@@ -225,16 +223,14 @@ export default function Home() {
           </section>
           <section id="expertise" aria-labelledby="expertise-title">
             <div className="section-title">
-              <h2 id="expertise-title">
-                技术方向 <small>Expertise</small>
-              </h2>
+              <h2 id="expertise-title">Expertise</h2>
             </div>
             <div className="grid gap-5 md:grid-cols-2">
               {profile.expertise.map((area) => {
-                const Icon = expertiseIcons[area.nameEn] ?? Network;
+                const Icon = expertiseIcons[area.name] ?? Network;
                 return (
                   <motion.article
-                    key={area.nameEn}
+                    key={area.name}
                     initial={{ y: 18 }}
                     whileInView={{ y: 0 }}
                     viewport={{ once: true }}
@@ -247,12 +243,7 @@ export default function Home() {
                         strokeWidth={1.5}
                         aria-hidden
                       />
-                      <div>
-                        <h3>{area.name}</h3>
-                        <span lang="en" className="text-sm text-zinc-400">
-                          {area.nameEn}
-                        </span>
-                      </div>
+                      <h3>{area.name}</h3>
                     </div>
                     <p className="mb-auto leading-7 text-zinc-300">
                       {area.description}
@@ -272,7 +263,7 @@ export default function Home() {
               })}
             </div>
           </section>
-          <section aria-label="个人理念" className="mt-20 text-center">
+          <section aria-label="Philosophy" className="mt-20 text-center">
             <p className="text-xl leading-relaxed font-medium text-violet-200 text-balance sm:text-3xl">
               {profile.philosophy}
             </p>
@@ -284,9 +275,7 @@ export default function Home() {
             </p>
           </section>
           <section id="contact" className="section-title">
-            <h2>
-              联系我 <small>Contact</small>
-            </h2>
+            <h2>Contact</h2>
             <a className="email" href={"mailto:" + mail}>
               {mail} <ArrowUpRight />
             </a>
@@ -298,7 +287,7 @@ export default function Home() {
             For AI Agents
           </a>
           <a className="flex items-center gap-2" href="#top">
-            回到顶部 <ArrowUp size={15} />
+            Back to top <ArrowUp size={15} />
           </a>
         </footer>
       </div>

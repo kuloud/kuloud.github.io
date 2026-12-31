@@ -139,9 +139,9 @@ h1 b,
   background-clip: text;
 }
 .intro h2 {
-  font-size: clamp(19px, 1.8vw, 26px);
+  font-size: clamp(17px, 1.72vw, 25px);
   font-weight: 500;
-  letter-spacing: 0.04em;
+  letter-spacing: -0.025em;
 }
 em {
   font-style: normal;
@@ -226,13 +226,6 @@ canvas {
   display: flex;
   align-items: baseline;
   gap: 18px;
-}
-small {
-  font:
-    500 17px "Space Grotesk Variable",
-    sans-serif;
-  color: #858490;
-  letter-spacing: -0.03em;
 }
 .card {
   width: 100%;
@@ -411,8 +404,8 @@ h3 {
     padding-top: 48px;
   }
   .intro h2 {
-    font-size: clamp(15px, 4.7vw, 21px);
-    letter-spacing: 0;
+    font-size: clamp(13px, 4.2vw, 21px);
+    letter-spacing: -0.03em;
   }
   .intro {
     padding: 0;
@@ -445,9 +438,6 @@ h3 {
     font-size: 23px;
     gap: 10px;
   }
-  small {
-    font-size: 13px;
-  }
   #about,
   #contact {
     margin-top: 48px;
@@ -457,9 +447,6 @@ h3 {
 @media (max-width: 370px) {
   nav {
     gap: 12px;
-  }
-  small {
-    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -475,4 +462,31 @@ h3 {
 }
 .intro p {
   text-wrap: balance;
+}
+
+@media (max-width: 760px) {
+  nav {
+    font-size: 13px;
+    gap: 14px;
+  }
+  .specialty h3 {
+    font-size: 21px;
+  }
+}
+@media (max-width: 410px) {
+  .brand {
+    font-size: 17px;
+    gap: 4px;
+  }
+  .brand svg {
+    width: 20px;
+  }
+  nav {
+    gap: 10px;
+    font-size: 12px;
+  }
+  .cta {
+    padding-inline: 13px;
+    gap: 7px;
+  }
 }

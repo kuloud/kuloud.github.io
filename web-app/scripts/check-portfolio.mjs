@@ -18,6 +18,23 @@ const schema = JSON.parse(read("openapi.json"));
 const jsonld = JSON.parse(
   html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1],
 );
+assert.equal(language, "en");
+assert.ok(html.includes('<html lang="en"'));
+assert.equal(jsonld.inLanguage, language);
+for (const file of [
+  "index.html",
+  "profile.json",
+  "projects.json",
+  "llms.txt",
+  "llms-full.txt",
+  "openapi.json",
+]) {
+  assert.doesNotMatch(
+    read(file),
+    /[\p{Script=Han}]/u,
+    file + " must be English only",
+  );
+}
 assert.equal(jsonld.mainEntity.name, profile.name);
 assert.deepEqual(jsonld.mainEntity.jobTitle, profile.roles);
 assert.deepEqual(jsonld.mainEntity.knowsAbout, profile.focus);
